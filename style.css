@@ -1,0 +1,116 @@
+:root {
+  --bg: #0b1220;
+  --panel: #121a2b;
+  --text: #e6edf7;
+  --muted: #9fb0c3;
+  --accent: #5cc8ff;
+  --ring: rgba(92,200,255,.35);
+  --card: #0f1626;
+  --chip: #1b2540;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 70% -10%, #10213f 0%, var(--bg) 45%);
+  line-height: 1.6;
+}
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem 1rem; background: rgba(11,18,32,.65);
+  backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.nav .brand { color: var(--text); font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+.nav .links a { color: var(--muted); text-decoration: none; margin: 0 .6rem; }
+.nav .links a:hover { color: var(--text); }
+#theme-toggle { background: transparent; border: 1px solid rgba(255,255,255,.14); color: var(--text); padding: .4rem .6rem; border-radius: .6rem; cursor: pointer; }
+
+/* Hero */
+.hero { padding: 5rem 1.2rem 3rem; }
+.hero-wrap { max-width: 920px; margin: 0 auto; text-align: center; }
+.hero h1 { font-size: clamp(2rem, 4.8vw, 3rem); margin: 0 0 .4rem; }
+.hero .accent { color: var(--accent); text-shadow: 0 0 24px var(--ring); }
+.subtitle { color: var(--muted); font-weight: 500; margin-bottom: .3rem; }
+.location { color: var(--muted); margin-bottom: 1rem; }
+.hero-cta { display: flex; gap: .8rem; justify-content: center; margin: 1rem 0 1.2rem; }
+.btn {
+  border: 1px solid rgba(255,255,255,.16);
+  padding: .6rem .9rem; border-radius: .7rem; color: var(--text); text-decoration: none;
+  display: inline-block; transition: transform .06s ease, background .2s ease;
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0));
+}
+.btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.26); }
+.btn.primary {
+  background: linear-gradient(180deg, #1e2a49, #172440);
+  border-color: rgba(92,200,255,.35); box-shadow: 0 0 0 3px var(--ring);
+}
+.btn.small { padding: .45rem .7rem; font-size: .9rem; }
+
+.socials a { color: var(--muted); margin: 0 .5rem; text-decoration: none; }
+.socials a:hover { color: var(--text); }
+
+/* Sections */
+.section { padding: 2.5rem 1.2rem; max-width: 1000px; margin: 0 auto; }
+.section h2 {
+  font-size: 1.6rem; margin: 0 0 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: .5rem;
+}
+
+/* Cards & Grid */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 16px; padding: 1rem 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.card + .card { margin-top: 1rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+
+.meta { color: var(--muted); font-size: .95rem; }
+
+/* Timeline */
+.timeline { display: grid; gap: 1rem; }
+
+/* Tags / Chips */
+.tags, .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags span, .chips span {
+  background: var(--chip);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  color: var(--tag-text);
+}
+
+/* Default tag text color (dark mode) */
+:root {
+  --tag-text: #cfe7ff;
+}
+
+/* Light mode adjustments */
+body.light {
+  --tag-text: #0b4b91;   /* darker blue for readability */
+  --chip: #e4eaf3;       /* slightly blue-gray background */
+}
+
+/* Contact */
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li { margin: .35rem 0; }
+
+/* Footer */
+.footer { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+
+/* Light mode (toggle adds .light on body) */
+body.light {
+  --bg: #f7fafc; --panel: #ffffff; --text: #0d1321; --muted: #4b5563; --accent: #0b6bcb; --ring: rgba(11,107,203,.2);
+  --card: #ffffff; --chip: #eef2f7; background: #f5f7fb;
+}
+body.light .nav { background: rgba(255,255,255,.75); border-bottom: 1px solid rgba(0,0,0,.06); }
+body.light .btn { border-color: rgba(0,0,0,.12); }
+body.light .btn.primary { background: linear-gradient(180deg, #eaf3ff, #dfeaff); }
